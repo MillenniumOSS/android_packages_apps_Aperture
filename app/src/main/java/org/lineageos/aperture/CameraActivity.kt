@@ -57,6 +57,7 @@ import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.children
@@ -373,6 +374,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             WindowInsetsControllerCompat.BEHAVIOR_DEFAULT,
             statusBars = false,
         )
+
+        // Force dark navigation bar
+        WindowCompat.getInsetsController(window, window.decorView)
+            .isAppearanceLightNavigationBars = false
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1
             && keyguardManager.isKeyguardLocked
@@ -1207,6 +1212,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         Quality.SD -> R.drawable.ic_sd
                         Quality.HD -> R.drawable.ic_hd
                         Quality.FHD -> R.drawable.ic_full_hd
+                        Quality.QHD -> R.drawable.ic_qhd
                         Quality.UHD -> R.drawable.ic_4k
                         else -> throw Exception("Unknown video quality $videoQuality")
                     },
@@ -1218,6 +1224,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         Quality.SD -> R.string.video_quality_sd
                         Quality.HD -> R.string.video_quality_hd
                         Quality.FHD -> R.string.video_quality_fhd
+                        Quality.QHD -> R.string.video_quality_qhd
                         Quality.UHD -> R.string.video_quality_uhd
                         else -> throw Exception("Unknown video quality $videoQuality")
                     }
